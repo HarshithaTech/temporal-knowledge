@@ -108,7 +108,9 @@ docker run -d \
    - `APP_ENV`: `production`
    - `SOURCE_DB_PATH`: `sample_data/raw/kafka.sqlite3`
    - `APP_DB_PATH`: `backend/data/temporal_knowledge.db`
-   - `GEMINI_API_KEY`: *(Optional)* API key for LLM-assisted question answering and extraction.
+   - `GROQ_API_KEY`: *(Optional)* Groq API key for LLM-assisted question answering and extraction.
+   - `LLM_API_BASE`: *(Optional)* Defaults to `https://api.groq.com/openai/v1`.
+   - `LLM_MODEL`: *(Optional)* Defaults to `llama-3.3-70b-versatile`.
 
 ---
 

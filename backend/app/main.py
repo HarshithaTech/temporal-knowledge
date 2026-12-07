@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Temporal Product Knowledge System",
-    description="API for multi-project product intelligence, Jira Cloud, GitHub, document ingestion, and temporal knowledge reconstruction.",
+    description="API for multi-project product intelligence, GitHub, document ingestion, and temporal knowledge reconstruction.",
     version="0.7.0",
     lifespan=lifespan,
 )

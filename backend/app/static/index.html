@@ -7,6 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -26,6 +29,11 @@
               card: '#1e293b',
               border: '#334155',
               accent: '#38bdf8',
+            },
+            archive: {
+              background: '#F2F0E8', surface: '#FCFBF7', ink: '#242821',
+              secondary: '#555B52', muted: '#8B887F', sage: '#68765D',
+              accent: '#B66A4E', border: '#D8D2C5'
             }
           }
         }
@@ -33,7 +41,24 @@
     }
   </script>
   <style>
-    body { background-color: #0b0f19; color: #f1f5f9; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+    :root {
+      --color-background: #F2F0E8;
+      --color-surface: #FCFBF7;
+      --color-text-primary: #242821;
+      --color-text-secondary: #555B52;
+      --color-text-muted: #8B887F;
+      --color-primary: #68765D;
+      --color-primary-hover: #56654C;
+      --color-accent: #B66A4E;
+      --color-border: #D8D2C5;
+      --color-border-subtle: #EAE5DB;
+      --color-surface-secondary: #E6E9DF;
+      --color-success: #587A60;
+      --color-warning: #A47A38;
+      --color-error: #A65348;
+      --color-info: #71847A;
+    }
+    body { background: var(--color-background); color: var(--color-text-primary); font-family: 'IBM Plex Sans', sans-serif; }
     .nav-tab.active { border-bottom: 2px solid #38bdf8; color: #38bdf8; font-weight: 600; }
     .timeline-line::before {
       content: '';
@@ -113,7 +138,7 @@
             <option value="1">Apache Kafka (kafka)</option>
           </select>
         </div>
-        <button onclick="openNewProjectModal()" title="Onboard new project" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-2.5 py-1.5 rounded-lg border border-indigo-500/30 flex items-center transition shadow">
+        <button onclick="openNewProjectModal()" title="Onboard new project" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-2.5 py-1.5 rounded-lg border border-indigo-500/30 flex items-center transition">
           <i class="fa-solid fa-plus mr-1"></i> New
         </button>
         <a href="/docs" target="_blank" class="text-xs text-slate-400 hover:text-cyan-400 border border-slate-700 px-3 py-1.5 rounded-md transition flex items-center hidden lg:flex">
@@ -218,7 +243,7 @@
           <h2 class="text-lg font-bold text-white flex items-center">
             <i class="fa-solid fa-cloud-arrow-up text-cyan-400 mr-2"></i> Multi-Source Project Onboarding
           </h2>
-          <p class="text-xs text-slate-400">Connect Jira Cloud instances, public GitHub repositories, and architectural documents into the active project.</p>
+          <p class="text-xs text-slate-400">Connect public GitHub repositories and architectural documents into the active project.</p>
         </div>
         <div class="flex items-center space-x-2">
           <button onclick="loadIngestionRuns(); loadProjectDocuments();" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 text-xs font-medium transition">
@@ -229,50 +254,7 @@
 
       <!-- Sources Connect Grid (3 Cards) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- 1. Jira Cloud Card -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 shadow-sm flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-lg bg-blue-900/60 text-blue-400 flex items-center justify-center font-bold">
-                  <i class="fa-brands fa-jira text-base"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Jira Cloud</h3>
-                  <p class="text-[11px] text-slate-400">REST API v3, ADF & Changelogs</p>
-                </div>
-              </div>
-              <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-400 border border-blue-800">Read-Only</span>
-            </div>
-
-            <div class="space-y-2 pt-1 text-xs">
-              <div>
-                <label class="text-slate-400 block mb-1">Base URL</label>
-                <input type="text" id="jira-base-url" placeholder="https://example.atlassian.net" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded text-slate-200 text-xs focus:outline-none focus:border-cyan-500">
-              </div>
-              <div>
-                <label class="text-slate-400 block mb-1">Account Email</label>
-                <input type="email" id="jira-email" placeholder="dev@company.com" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded text-slate-200 text-xs focus:outline-none focus:border-cyan-500">
-              </div>
-              <div>
-                <label class="text-slate-400 block mb-1">API Token</label>
-                <input type="password" id="jira-api-token" placeholder="ATATT3xFfGF0..." class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded text-slate-200 text-xs focus:outline-none focus:border-cyan-500">
-              </div>
-              <div id="jira-status-msg" class="text-[11px] min-h-[1.25rem]"></div>
-            </div>
-          </div>
-
-          <div class="flex gap-2 pt-2 border-t border-slate-800">
-            <button onclick="testJiraConnection()" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded text-xs font-medium transition">
-              <i class="fa-solid fa-stethoscope mr-1"></i> Test
-            </button>
-            <button onclick="saveAndSyncJira()" class="flex-1 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-semibold transition">
-              <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Connect & Sync
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. GitHub Public Repo Card -->
+        <!-- 1. GitHub Public Repo Card -->
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 shadow-sm flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -312,7 +294,7 @@
           </div>
         </div>
 
-        <!-- 3. Document Ingestion Card -->
+        <!-- 2. Document Ingestion Card -->
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 shadow-sm flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -458,6 +440,49 @@
       <!-- Feature Search and Category Filters -->
       <div class="flex gap-3">
         <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+          <input type="text" id="feature-search" oninput="filterFeatures()" placeholder="Filter features in active project by name, description, alias..." class="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+        </div>
+        <select id="feature-category-filter" onchange="filterFeatures()" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300">
+          <option value="">All Categories</option>
+          <option value="CORE">CORE</option>
+          <option value="CLIENT">CLIENT</option>
+          <option value="STREAMS">STREAMS</option>
+          <option value="CONNECT">CONNECT</option>
+          <option value="STORAGE">STORAGE</option>
+          <option value="SECURITY">SECURITY</option>
+          <option value="TOOLS">TOOLS</option>
+        </select>
+      </div>
+
+      <!-- Features Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="features-grid">
+        <div class="p-8 text-center text-slate-500 col-span-2"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading features...</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KNOWLEDGE GRAPH ==================== -->
+    <section id="view-graph" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center">
+            <i class="fa-solid fa-diagram-project text-blue-400 mr-2"></i> Temporal Knowledge Graph (Work 05)
+          </h2>
+          <p class="text-xs text-slate-400">Multi-hop graph traversal across Features, Issues, Commits, Temporal Events, and Evidence.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Seed Type Selector -->
+          <select id="graph-seed-type" onchange="onGraphSeedTypeChange(this.value)" class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-semibold text-cyan-400">
+            <option value="FEATURE">Seed: FEATURE</option>
+            <option value="ISSUE">Seed: ISSUE</option>
+            <option value="COMMIT">Seed: COMMIT</option>
+          </select>
+          <!-- Feature Dropdown Seed -->
+          <select id="graph-root-feature" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-200 max-w-[200px]">
+            <!-- Dynamically populated -->
+          </select>
+          <!-- Issue/Commit Input Seed with Datalist Suggestions -->
+          <div class="relative flex items-center gap-1.5">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
           <input type="text" id="feature-search" oninput="filterFeatures()" placeholder="Filter features in active project by name, description, alias..." class="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
         </div>
@@ -884,7 +909,7 @@
     <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex justify-between items-center p-5 border-b border-slate-800 bg-slate-950/60">
         <div class="flex items-center space-x-3">
-          <span id="feat-detail-category" class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-purple-950 text-purple-300 border border-purple-800">CORE</span>
+          <span id="feat-detail-category" class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-purple-950 text-purple-400 border border-purple-800/60">${f.feature_category || 'CORE'}</span>
           <h3 id="feat-detail-title" class="text-lg font-bold text-white">Feature Title</h3>
           <span id="feat-detail-status" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800">CANONICAL</span>
         </div>
@@ -1408,7 +1433,7 @@
         }
       } catch (err) {
         document.getElementById('feat-detail-title').innerText = 'Error';
-        document.getElementById('feat-detail-desc').innerText = 'Failed to load feature details: ' + err;
+        document.getElementById('feat-detail_desc').innerText = 'Failed to load feature details: ' + err;
       }
     }
 
@@ -1997,7 +2022,7 @@
               <span class="text-cyan-400">${item.source_record_type || 'SOURCE'}: ${item.source_record_id || '-'}</span>
               <span class="text-rose-400 font-mono">sha256:${item.evidence_hash ? item.evidence_hash.substring(0, 10) : 'raw'}</span>
             </div>
-            <p class="text-slate-300 italic text-[11px] bg-slate-900/60 p-2 rounded border border-slate-800/80">"${item.excerpt_text || 'No excerpt text.'}"</p>
+            <p class="text-slate-300 italic text-[11px] bg-slate-900/60 p-2 rounded border border-slate-800/80">"${item.evidence_excerpt || 'No excerpt text.'}"</p>
           `;
           citationsList.appendChild(card);
         });
@@ -2061,7 +2086,9 @@
       }
       const issueKey = document.getElementById('timeline-search-issue').value.trim();
       if (!issueKey) {
-        alert('Please enter an issue key (e.g. KAFKA-10).');
+        const container = document.getElementById('issue-timeline-container');
+        container.innerHTML = '<p class="text-xs text-amber-300">Enter an issue key such as KAFKA-10.</p>';
+        document.getElementById('timeline-search-issue').focus();
         return;
       }
       const container = document.getElementById('issue-timeline-container');
@@ -2178,13 +2205,14 @@
             <td class="px-4 py-3 text-slate-300">${run.extraction_mode}</td>
             <td class="px-4 py-3 text-slate-300 font-mono">${(run.records_scanned || 0).toLocaleString()}</td>
             <td class="px-4 py-3 text-emerald-400 font-mono font-semibold">${(run.events_accepted || 0).toLocaleString()}</td>
-            <td class="px-4 py-3 text-slate-400 font-mono">${time}</td>
-            <td class="px-4 py-3 text-slate-500 font-mono text-[10px] max-w-xs truncate">${run.error_summary || '-'}</td>
+            <td class="px-4 py-3 text-slate-400 font-mono">${run.records_updated || 0} / ${run.records_skipped || 0}</td>
+            <td class="px-4 py-3 text-slate-400 font-mono text-[11px]">${time}</td>
+            <td class="px-4 py-3 text-slate-500 font-mono text-[10px] max-w-xs truncate" title="${run.checkpoint_data || run.error_summary || ''}">${run.checkpoint_data || run.error_summary || '-'}</td>
           `;
           tbody.appendChild(tr);
         });
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-3 py-6 text-center text-rose-500">Failed: ${err}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-rose-500">Failed to load runs: ${err}</td></tr>`;
       }
     }
 
@@ -2287,8 +2315,7 @@
 
     async function testGithubConnection() {
       const msg = document.getElementById('github-status-msg');
-      msg.className = 'text-[11px] text-cyan-400';
-      msg.innerText = 'Validating repository...';
+      msg.className = 'text-[11px] text-slate-400';
       const repo_url = document.getElementById('github-repo-url').value.trim();
       const token = document.getElementById('github-token').value.trim();
 
@@ -2442,8 +2469,8 @@
 
           tr.innerHTML = `
             <td class="px-4 py-3 font-mono text-cyan-400 font-bold">#${r.id}</td>
-            <td class="px-4 py-3 text-slate-200 font-semibold">${r.source_system}</td>
             <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${statusClass}">${r.status}</span></td>
+            <td class="px-4 py-3 text-slate-300">${r.extraction_mode}</td>
             <td class="px-4 py-3 text-slate-300 font-mono">${(r.records_discovered || 0).toLocaleString()}</td>
             <td class="px-4 py-3 text-emerald-400 font-mono font-semibold">${(r.records_created || 0).toLocaleString()}</td>
             <td class="px-4 py-3 text-slate-400 font-mono">${r.records_updated || 0} / ${r.records_skipped || 0}</td>

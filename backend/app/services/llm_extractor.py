@@ -1,8 +1,7 @@
 """
 LLM-assisted extractor adapter.
-Provides provider-neutral interface (OpenAI, Anthropic, local/Ollama) for nuanced extraction.
-Operates strictly as a candidate proposer; candidates must still pass EvidenceValidator.
-Gracefully disabled when LLM_API_KEY is not configured.
+Provides a Groq or OpenAI-compatible chat completions interface.
+Gracefully disabled when GROQ_API_KEY or LLM_API_KEY is not configured.
 """
 
 import os
@@ -10,7 +9,10 @@ import json
 import logging
 from typing import List, Optional
 import httpx
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
+
+load_dotenv()
 
 from app.models.issue_comment import IssueComment
 from app.services.extractors.base import (
@@ -42,9 +44,9 @@ class LLMExtractor:
         model: Optional[str] = None,
         dataset_name: str = "KafkaSQLite",
     ):
-        self.api_key = api_key or os.getenv("LLM_API_KEY")
-        self.api_base = api_base or os.getenv("LLM_API_BASE", "https://api.openai.com/v1")
-        self.model = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
+        self.api_key = api_key or os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY")
+        self.api_base = api_base or os.getenv("LLM_API_BASE", "https://api.groq.com/openai/v1")
+        self.model = model or os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
         self.dataset_name = dataset_name
 
     def is_available(self) -> bool:
