@@ -83,6 +83,482 @@
     ::-webkit-scrollbar-track { background: #0b0f19; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  
+/* ==========================================================
+   TPKS — THE KNOWLEDGE ARCHIVE
+   Presentation-only redesign. Existing IDs, handlers and JS
+   are intentionally left untouched.
+   ========================================================== */
+:root {
+  --color-background:#F2F0E8;
+  --color-surface:#FCFBF7;
+  --color-text-primary:#242821;
+  --color-text-secondary:#555B52;
+  --color-text-muted:#8B887F;
+  --color-primary:#68765D;
+  --color-primary-hover:#56654C;
+  --color-accent:#B66A4E;
+  --color-border:#D8D2C5;
+  --color-border-subtle:#EAE5DB;
+  --color-surface-secondary:#E6E9DF;
+  --color-success:#587A60;
+  --color-warning:#A47A38;
+  --color-error:#A65348;
+  --color-info:#71847A;
+}
+html { background:var(--color-background); }
+body {
+  background:var(--color-background) !important;
+  color:var(--color-text-primary) !important;
+  font-family:"IBM Plex Sans",sans-serif !important;
+  font-size:14px;
+  line-height:1.55;
+}
+h1,h2,h3,h4,.archive-display {
+  font-family:"Newsreader",Georgia,serif !important;
+  color:var(--color-text-primary) !important;
+  letter-spacing:-.025em;
+  font-weight:500 !important;
+}
+code,pre,.font-mono { font-family:"IBM Plex Mono",monospace !important; }
+
+/* Existing header becomes a fixed institutional sidebar. */
+body > header {
+  position:fixed !important;
+  inset:0 auto 0 0 !important;
+  width:258px !important;
+  height:100vh !important;
+  z-index:50;
+  background:#EAE8DF !important;
+  border-right:1px solid var(--color-border) !important;
+  border-bottom:0 !important;
+  backdrop-filter:none !important;
+  box-shadow:2px 0 16px rgba(36,40,33,.035);
+}
+body > header > div {
+  width:100% !important;
+  max-width:none !important;
+  height:100% !important;
+  padding:27px 18px 20px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:26px !important;
+}
+body > header > div > div:first-child {
+  align-items:flex-start !important;
+  gap:11px !important;
+  padding:0 7px 20px;
+  border-bottom:1px solid var(--color-border);
+}
+body > header > div > div:first-child > div:first-child {
+  width:38px !important;height:38px !important;
+  border-radius:9px !important;
+  background:var(--color-primary) !important;
+  box-shadow:none !important;
+}
+body > header > div > div:first-child > div:first-child i { color:#fff !important; }
+body > header h1 {
+  font-family:"Newsreader",Georgia,serif !important;
+  font-size:19px !important;
+  line-height:1.15 !important;
+  font-weight:600 !important;
+  letter-spacing:-.03em !important;
+  background:none !important;
+  color:var(--color-text-primary) !important;
+  -webkit-text-fill-color:var(--color-text-primary) !important;
+}
+body > header > div > div:first-child p {
+  color:var(--color-text-muted) !important;
+  font-size:10px !important;
+  line-height:1.45;
+  max-width:190px;
+}
+body > header nav {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:4px !important;
+  overflow:visible !important;
+  width:100%;
+}
+body > header nav button {
+  width:100%;
+  display:flex !important;
+  align-items:center;
+  text-align:left;
+  padding:10px 12px !important;
+  border:0 !important;
+  border-radius:6px !important;
+  color:#656A60 !important;
+  font-size:12px !important;
+  font-weight:500 !important;
+  white-space:nowrap;
+  transition:background .16s ease,color .16s ease;
+}
+body > header nav button i { width:17px;text-align:center;margin-right:10px !important;color:#85897F !important; }
+body > header nav button:hover {
+  color:var(--color-text-primary) !important;
+  background:#E1E4DA !important;
+}
+body > header nav button.active,
+body > header nav button.nav-tab.active {
+  color:#43523B !important;
+  background:#DDE3D5 !important;
+  border:0 !important;
+  border-left:3px solid var(--color-primary) !important;
+  padding-left:9px !important;
+  font-weight:600 !important;
+}
+body > header nav button.active i { color:var(--color-primary) !important; }
+body > header > div > div:last-child {
+  margin-top:auto;
+  padding:15px 6px 0;
+  border-top:1px solid var(--color-border);
+  display:flex !important;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px !important;
+}
+body > header > div > div:last-child > div {
+  background:#F4F2EB !important;
+  border:1px solid var(--color-border) !important;
+  border-radius:6px !important;
+  padding:8px 9px !important;
+  width:100%;
+}
+body > header > div > div:last-child select {
+  color:var(--color-text-primary) !important;
+  max-width:175px;
+}
+body > header > div > div:last-child a,
+body > header > div > div:last-child button {
+  border-radius:5px !important;
+  box-shadow:none !important;
+}
+
+/* Main workspace */
+body > main {
+  width:auto !important;
+  max-width:none !important;
+  margin-left:258px !important;
+  padding:30px clamp(22px,3.5vw,58px) 52px !important;
+}
+#active-project-badge { color:var(--color-text-primary) !important; }
+body > main > div:first-child {
+  background:#E9E7DE !important;
+  border:1px solid var(--color-border) !important;
+  border-radius:6px !important;
+  color:var(--color-text-secondary) !important;
+  padding:10px 14px !important;
+  margin-bottom:26px !important;
+}
+body > main > div:first-child i,
+body > main > div:first-child button { color:var(--color-primary) !important; }
+
+/* Convert the Tailwind dark surfaces into warm paper surfaces. */
+.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-800\/90,
+.bg-slate-900\/60,.bg-slate-950\/60 {
+  background-color:var(--color-surface) !important;
+}
+.bg-slate-900\/90 { background-color:#EAE8DF !important; }
+.border-slate-800,.border-slate-700,.border-slate-800\/80,
+.border-slate-800\/60 { border-color:var(--color-border-subtle) !important; }
+.divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color:var(--color-border-subtle) !important;
+}
+.text-white,.text-slate-200,.text-slate-300 { color:var(--color-text-primary) !important; }
+.text-slate-400,.text-slate-300\/90 { color:var(--color-text-secondary) !important; }
+.text-slate-500,.text-slate-600 { color:var(--color-text-muted) !important; }
+.text-cyan-300,.text-cyan-400,.text-blue-400 { color:var(--color-primary) !important; }
+.text-purple-300,.text-purple-400,.text-indigo-400 { color:#777C68 !important; }
+.text-emerald-300,.text-emerald-400 { color:var(--color-success) !important; }
+.text-rose-300,.text-rose-400,.text-red-400 { color:var(--color-error) !important; }
+.text-amber-300,.text-amber-400 { color:var(--color-warning) !important; }
+
+.bg-cyan-600,.bg-blue-600,.bg-emerald-600,.bg-purple-600,
+.bg-indigo-600 { background-color:var(--color-primary) !important; }
+.bg-cyan-600:hover,.bg-blue-600:hover,.bg-emerald-600:hover,
+.bg-purple-600:hover,.bg-indigo-600:hover { background-color:var(--color-primary-hover) !important; }
+.bg-cyan-500,.bg-blue-500,.bg-emerald-500,.bg-purple-500,
+.bg-indigo-500 { background-color:var(--color-primary-hover) !important; }
+.border-cyan-500,.border-blue-500,.border-purple-500 { border-color:var(--color-primary) !important; }
+.focus\:border-cyan-500:focus,.focus\:border-purple-500:focus,
+.focus\:border-blue-500:focus { border-color:var(--color-primary) !important; }
+
+[class*="bg-gradient-to-"] {
+  background-image:none !important;
+  background-color:#E8EAE2 !important;
+}
+.shadow,.shadow-sm,.shadow-md,.shadow-lg { box-shadow:0 2px 10px rgba(36,40,33,.045) !important; }
+.rounded-xl { border-radius:9px !important; }
+.rounded-lg { border-radius:6px !important; }
+
+/* Panels, tables and content hierarchy */
+.bg-slate-900.border,.bg-slate-950.border,.bg-slate-800.border {
+  border-color:var(--color-border) !important;
+}
+table { border-collapse:collapse; }
+thead,.bg-slate-950 {
+  background:#EEECE4 !important;
+  color:var(--color-text-secondary) !important;
+}
+th {
+  color:#656A60 !important;
+  font-family:"IBM Plex Sans",sans-serif !important;
+  font-weight:600 !important;
+  letter-spacing:.045em;
+}
+td { color:var(--color-text-secondary) !important; }
+tbody tr:hover { background:#F0F0E9 !important; }
+input,select,textarea {
+  background:#FFFDF8 !important;
+  color:var(--color-text-primary) !important;
+  border-color:var(--color-border) !important;
+  border-radius:5px !important;
+  box-shadow:none !important;
+}
+input::placeholder,textarea::placeholder { color:#9A998F !important; }
+input:focus,select:focus,textarea:focus {
+  outline:none !important;
+  border-color:var(--color-primary) !important;
+  box-shadow:0 0 0 2px rgba(104,118,93,.12) !important;
+}
+button,a { transition:background-color .16s ease,color .16s ease,border-color .16s ease; }
+button { letter-spacing:.005em; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+  outline:2px solid var(--color-primary) !important;
+  outline-offset:2px;
+}
+.prose,.prose-invert { color:var(--color-text-secondary) !important; }
+.prose-invert :where(p,li,strong,h1,h2,h3,h4) { color:var(--color-text-primary) !important; }
+.timeline-line::before { background:var(--color-border) !important; }
+.edge-line { stroke:#A3A99A !important; }
+.edge-line:hover { stroke:var(--color-primary) !important; }
+.node-feature { fill:#68765D !important;stroke:#DDE3D5 !important; }
+.node-alias { fill:#92947B !important;stroke:#E5E3D7 !important; }
+.node-issue { fill:#B66A4E !important;stroke:#EBD2C6 !important; }
+.node-commit { fill:#587A60 !important;stroke:#D7E2D5 !important; }
+.node-event { fill:#A47A38 !important;stroke:#E9DEC7 !important; }
+.node-contributor { fill:#71847A !important;stroke:#D8E1DA !important; }
+.node-evidence { fill:#A65348 !important;stroke:#E8D1CC !important; }
+#graph-canvas-container { background:#F4F2EB !important;border-color:var(--color-border) !important; }
+#graph-svg marker path { fill:#8B887F !important; }
+::-webkit-scrollbar-track { background:#EEECE4 !important; }
+::-webkit-scrollbar-thumb { background:#C7C4B9 !important;border-radius:4px; }
+::-webkit-scrollbar-thumb:hover { background:#A9AA9D !important; }
+
+/* Modal surfaces remain legible and consistent. */
+[id^="modal-"] .bg-slate-900,[id^="modal-"] .bg-slate-950 {
+  background:var(--color-surface) !important;
+}
+[id^="modal-"] { backdrop-filter:blur(3px); }
+
+/* Responsive sidebar: compact rail on tablet, drawer-like header on mobile. */
+@media (max-width:1100px) {
+  body > header { width:220px !important; }
+  body > header > div { padding:22px 13px 16px !important; }
+  body > main { margin-left:220px !important;padding:24px 22px 42px !important; }
+  body > header h1 { font-size:17px !important; }
+}
+@media (max-width:760px) {
+  body { display:block !important; }
+  body > header {
+    position:relative !important;
+    width:100% !important;
+    height:auto !important;
+    inset:auto !important;
+    border-right:0 !important;
+    border-bottom:1px solid var(--color-border) !important;
+  }
+  body > header > div {
+    height:auto !important;
+    padding:14px 16px !important;
+    gap:12px !important;
+  }
+  body > header > div > div:first-child {
+    padding:0 0 10px;
+    border-bottom:1px solid var(--color-border);
+  }
+  body > header nav {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:3px !important;
+  }
+  body > header nav button {
+    padding:8px 9px !important;
+    font-size:11px !important;
+    white-space:normal;
+  }
+  body > header nav button.active { padding-left:6px !important; }
+  body > header > div > div:last-child {
+    margin-top:0;
+    padding:10px 0 0;
+    display:flex !important;
+  }
+  body > header > div > div:last-child > div { width:auto;flex:1; }
+  body > main {
+    margin-left:0 !important;
+    padding:18px 14px 36px !important;
+  }
+  body > main > div:first-child {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+  table { min-width:720px; }
+  .overflow-hidden:has(> table) { overflow-x:auto !important; }
+}
+
+/* ===== Knowledge Archive: Full-width layout ===== */
+main {
+  max-width: none !important;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ===== Issue Timeline: Archive theme ===== */
+#view-timeline {
+  color: #242821;
+}
+
+#view-timeline input {
+  background: #FCFBF7 !important;
+  color: #242821 !important;
+  border-color: #D8D2C5 !important;
+}
+
+#view-timeline input:focus {
+  border-color: #68765D !important;
+  box-shadow: 0 0 0 2px rgba(104, 118, 93, 0.12);
+}
+
+#view-timeline button {
+  transition: all 0.2s ease;
+}
+
+#view-timeline .bg-slate-900 {
+  background: #FCFBF7 !important;
+  border-color: #D8D2C5 !important;
+}
+
+#view-timeline #issue-timeline-container {
+  color: #242821;
+}
+
+#view-timeline .timeline-line::before {
+  background: #C8CEBD !important;
+}
+
+#view-timeline #issue-timeline-container > div > div:first-child {
+  background: #E6E9DF !important;
+  border-color: #C8CEBD !important;
+}
+
+#view-timeline #issue-timeline-container > div > div:first-child span {
+  background: #68765D !important;
+}
+
+#view-timeline #issue-timeline-container > div > div:nth-child(2) {
+  background: #F2F0E8 !important;
+  border-color: #D8D2C5 !important;
+  box-shadow: 0 2px 8px rgba(36, 40, 33, 0.04);
+}
+
+#view-timeline #issue-timeline-container h4 {
+  color: #242821 !important;
+}
+
+#view-timeline #issue-timeline-container p {
+  color: #555B52 !important;
+}
+
+#view-timeline #issue-timeline-container .text-slate-400,
+#view-timeline #issue-timeline-container .text-slate-500 {
+  color: #8B887F !important;
+}
+
+#view-timeline #issue-timeline-container .border-slate-800 {
+  border-color: #D8D2C5 !important;
+}
+
+/* Evidence excerpts */
+#view-timeline #issue-timeline-container .bg-slate-950 {
+  background: #EAE7DE !important;
+  border-color: #D8D2C5 !important;
+  color: #555B52 !important;
+}
+
+/* Timeline quick-sample buttons */
+#view-timeline button:not(:last-child) {
+  border-color: #D8D2C5;
+}
+
+/* Main timeline heading */
+#view-timeline #timeline-issue-title {
+  color: #242821 !important;
+}
+
+#view-timeline #timeline-issue-subtitle {
+  color: #68765D !important;
+}
+
+
+/* ===== Final Timeline readability refinement ===== */
+
+/* Evidence excerpt: warm paper instead of dark slate */
+#view-timeline #issue-timeline-container p.italic {
+    background: #E6E9DF !important;
+    background-color: #E6E9DF !important;
+    color: #30372D !important;
+    border: 1px solid #D0D6C6 !important;
+    border-left: 3px solid #68765D !important;
+    border-radius: 6px !important;
+    padding: 12px 14px !important;
+    font-style: normal !important;
+    line-height: 1.6 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+/* Evidence heading */
+#view-timeline #issue-timeline-container .text-purple-400 {
+    color: #68765D !important;
+    font-weight: 600 !important;
+}
+
+/* Timeline vertical connector */
+#view-timeline .timeline-line::before {
+    background: #AAB49D !important;
+    width: 2px !important;
+}
+
+/* Timeline event markers */
+#view-timeline #issue-timeline-container > div > div:first-child {
+    background: #E6E9DF !important;
+    border: 2px solid #AAB49D !important;
+}
+
+#view-timeline #issue-timeline-container > div > div:first-child span {
+    background: #68765D !important;
+}
+
+/* Ensure event descriptions remain readable */
+#view-timeline #issue-timeline-container h4 {
+    color: #242821 !important;
+    font-weight: 600 !important;
+}
+
+#view-timeline #issue-timeline-container p:not(.italic) {
+    color: #555B52 !important;
+}
+
+/* Evidence card separator */
+#view-timeline #issue-timeline-container .border-t {
+    border-color: #D8D2C5 !important;
+}
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -149,7 +625,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- Active Project Banner Pill -->
     <div class="mb-4 flex items-center justify-between text-xs text-slate-400 bg-slate-900/60 border border-slate-800/80 rounded-lg px-4 py-2">
@@ -172,7 +648,6 @@
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm">
           <div class="flex justify-between items-start">
             <span class="text-xs font-medium text-slate-400">Temporal Events</span>
-            <span class="p-2 bg-emerald-950/60 rounded-lg text-emerald-400"><i class="fa-solid fa-calendar-check text-sm"></i></span>
           </div>
           <div class="mt-2 text-2xl font-bold text-white tracking-tight" id="stat-temporal-events">-</div>
           <div class="mt-1 text-xs text-emerald-400 flex items-center"><i class="fa-solid fa-check mr-1"></i> 100% Evidence Grounded</div>
@@ -226,10 +701,8 @@
       </div>
 
       <!-- Taxonomy Grid -->
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center">
-          <i class="fa-solid fa-tag text-cyan-400 mr-2"></i> Temporal Event Taxonomy Distribution
-        </h3>
+      <div class="bg-[#FCFBF7] border border-[#D8D2C5] rounded-xl p-5 space-y-4"></div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#68765D] flex items-center">
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="taxonomy-distribution-grid">
           <!-- Dynamically populated -->
         </div>
@@ -440,49 +913,6 @@
       <!-- Feature Search and Category Filters -->
       <div class="flex gap-3">
         <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
-          <input type="text" id="feature-search" oninput="filterFeatures()" placeholder="Filter features in active project by name, description, alias..." class="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
-        </div>
-        <select id="feature-category-filter" onchange="filterFeatures()" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300">
-          <option value="">All Categories</option>
-          <option value="CORE">CORE</option>
-          <option value="CLIENT">CLIENT</option>
-          <option value="STREAMS">STREAMS</option>
-          <option value="CONNECT">CONNECT</option>
-          <option value="STORAGE">STORAGE</option>
-          <option value="SECURITY">SECURITY</option>
-          <option value="TOOLS">TOOLS</option>
-        </select>
-      </div>
-
-      <!-- Features Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="features-grid">
-        <div class="p-8 text-center text-slate-500 col-span-2"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading features...</div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: KNOWLEDGE GRAPH ==================== -->
-    <section id="view-graph" class="hidden space-y-6">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h2 class="text-lg font-bold text-white flex items-center">
-            <i class="fa-solid fa-diagram-project text-blue-400 mr-2"></i> Temporal Knowledge Graph (Work 05)
-          </h2>
-          <p class="text-xs text-slate-400">Multi-hop graph traversal across Features, Issues, Commits, Temporal Events, and Evidence.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <!-- Seed Type Selector -->
-          <select id="graph-seed-type" onchange="onGraphSeedTypeChange(this.value)" class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-semibold text-cyan-400">
-            <option value="FEATURE">Seed: FEATURE</option>
-            <option value="ISSUE">Seed: ISSUE</option>
-            <option value="COMMIT">Seed: COMMIT</option>
-          </select>
-          <!-- Feature Dropdown Seed -->
-          <select id="graph-root-feature" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-200 max-w-[200px]">
-            <!-- Dynamically populated -->
-          </select>
-          <!-- Issue/Commit Input Seed with Datalist Suggestions -->
-          <div class="relative flex items-center gap-1.5">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
           <input type="text" id="feature-search" oninput="filterFeatures()" placeholder="Filter features in active project by name, description, alias..." class="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
         </div>
@@ -1178,7 +1608,7 @@
           taxonomy.forEach(t => {
             const count = (data.events_by_type && data.events_by_type[t]) || 0;
             const card = document.createElement('div');
-            card.className = 'p-3 bg-slate-800/40 border border-slate-800 rounded-lg flex flex-col justify-between hover:border-slate-700 transition cursor-pointer';
+            card.className = 'p-4 bg-[#FCFBF7] border border-[#D8D2C5] rounded-lg flex flex-col justify-between hover:bg-[#E6E9DF] hover:border-[#AAB49D] transition cursor-pointer';
             card.onclick = () => {
               document.getElementById('filter-event-type').value = t;
               switchTab('explorer');
@@ -1578,144 +2008,390 @@
     }
 
     // Force/Stratified Layout & SVG Graph Renderer
-    function drawGraphSVG(graph) {
-      const svg = document.getElementById('graph-svg');
-      svg.innerHTML = `
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
-          </marker>
-        </defs>
-      `;
+    
+function drawGraphSVG(graph) {
+  const svg = document.getElementById('graph-svg');
+  const NS = 'http://www.w3.org/2000/svg';
 
-      if (!graph.nodes || graph.nodes.length === 0) {
-        svg.innerHTML += '<text x="50%" y="50%" fill="#64748b" text-anchor="middle" font-size="12">No graph elements in this subgraph.</text>';
-        return;
-      }
+  svg.innerHTML = '';
 
-      const w = svg.clientWidth || 650;
-      const h = svg.clientHeight || 450;
-      const cx = w / 2;
-      const cy = h / 2;
+  if (!graph.nodes || graph.nodes.length === 0) {
+    svg.innerHTML = '<text x="50%" y="50%" fill="#77796F" text-anchor="middle">No graph elements found.</text>';
+    return;
+  }
 
-      // Group nodes by type for stratified layout
-      const nodes = graph.nodes;
-      const nodePos = {};
-      const N = nodes.length;
+  const w = svg.clientWidth || 900;
+  const h = svg.clientHeight || 450;
+  const cx = w / 2;
+  const cy = h / 2;
 
-      // Level assignment
-      const rootNode = nodes[0];
-      nodePos[rootNode.id] = { x: cx, y: cy };
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.touchAction = 'none';
+  svg.style.cursor = 'grab';
 
-      const otherNodes = nodes.slice(1);
-      const rings = {
-        'ALIAS': 0.22,
-        'ISSUE': 0.40,
-        'EVENT': 0.60,
-        'COMMIT': 0.75,
-        'CONTRIBUTOR': 0.88,
-        'EVIDENCE': 0.95,
+  // SVG definitions
+  const defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = `
+    <marker id="arrow" viewBox="0 0 10 10"
+      refX="24" refY="5" markerWidth="6" markerHeight="6"
+      orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A5A99B"/>
+    </marker>
+  `;
+  svg.appendChild(defs);
+
+  const viewport = document.createElementNS(NS, 'g');
+  viewport.setAttribute('id', 'graph-viewport');
+  svg.appendChild(viewport);
+
+  const edgeGroup = document.createElementNS(NS, 'g');
+  const nodeGroup = document.createElementNS(NS, 'g');
+
+  viewport.appendChild(edgeGroup);
+  viewport.appendChild(nodeGroup);
+
+  const nodes = graph.nodes;
+  const nodePos = {};
+  const root = nodes[0];
+
+  // Separate nodes into levels for a more readable layout
+  const groups = {
+    ALIAS: [],
+    ISSUE: [],
+    EVENT: [],
+    TEMPORAL_EVENT: [],
+    COMMIT: [],
+    CONTRIBUTOR: [],
+    EVIDENCE: [],
+    OTHER: []
+  };
+
+  nodes.slice(1).forEach(n => {
+    const type = (n.type || '').toUpperCase();
+    (groups[type] || groups.OTHER).push(n);
+  });
+
+  nodePos[root.id] = { x: cx, y: cy };
+
+  const ringConfig = {
+    ALIAS: 100,
+    ISSUE: 175,
+    EVENT: 245,
+    TEMPORAL_EVENT: 245,
+    COMMIT: 310,
+    CONTRIBUTOR: 370,
+    EVIDENCE: 430,
+    OTHER: 220
+  };
+
+  Object.entries(groups).forEach(([type, list]) => {
+    const radius = ringConfig[type] || 220;
+
+    list.forEach((n, i) => {
+      const angle = (2 * Math.PI * i / Math.max(list.length, 1)) - Math.PI / 2;
+
+      nodePos[n.id] = {
+        x: cx + Math.cos(angle) * radius,
+        y: cy + Math.sin(angle) * radius
       };
+    });
+  });
 
-      // Distribute nodes angularly with jitter
-      otherNodes.forEach((n, idx) => {
-        const ringScale = rings[n.type] || 0.55;
-        const radius = Math.min(w, h) * 0.44 * ringScale;
-        const angle = (idx / otherNodes.length) * 2 * Math.PI;
-        nodePos[n.id] = {
-          x: cx + radius * Math.cos(angle) + (Math.sin(idx * 7) * 15),
-          y: cy + radius * Math.sin(angle) + (Math.cos(idx * 5) * 15),
-        };
-      });
+  // Draw relationships
+  (graph.edges || []).forEach(e => {
+    const p1 = nodePos[e.source];
+    const p2 = nodePos[e.target];
 
-      // Draw Edges
-      const gEdges = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      (graph.edges || []).forEach(e => {
-        const p1 = nodePos[e.source];
-        const p2 = nodePos[e.target];
-        if (p1 && p2) {
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('x1', p1.x);
-          line.setAttribute('y1', p1.y);
-          line.setAttribute('x2', p2.x);
-          line.setAttribute('y2', p2.y);
-          line.setAttribute('class', 'edge-line');
-          line.setAttribute('marker-end', 'url(#arrow)');
+    if (!p1 || !p2) return;
 
-          const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-          title.textContent = `Relationship: ${e.type}`;
-          line.appendChild(title);
-          gEdges.appendChild(line);
-        }
-      });
-      svg.appendChild(gEdges);
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', p1.x);
+    line.setAttribute('y1', p1.y);
+    line.setAttribute('x2', p2.x);
+    line.setAttribute('y2', p2.y);
+    line.setAttribute('class', 'graph-edge');
+    line.dataset.source = e.source;
+    line.dataset.target = e.target;
+    line.setAttribute('stroke', '#B8B7AA');
+    line.setAttribute('stroke-width', '1.2');
+    line.setAttribute('stroke-opacity', '0.45');
+    line.setAttribute('marker-end', 'url(#arrow)');
 
-      // Draw Nodes
-      const gNodes = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      nodes.forEach(n => {
-        const p = nodePos[n.id];
-        if (!p) return;
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = `Relationship: ${e.type}`;
+    line.appendChild(title);
 
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('cursor', 'pointer');
-        g.onclick = () => inspectNode(n);
+    edgeGroup.appendChild(line);
+  });
 
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', p.x);
-        circle.setAttribute('cy', p.y);
+  // Draw nodes
+  nodes.forEach(n => {
+    const p = nodePos[n.id];
+    if (!p) return;
 
-        let r = '9';
-        let cls = 'node-event';
-        if (n.type === 'FEATURE') { cls = 'node-feature'; r = '14'; }
-        else if (n.type === 'ALIAS') { cls = 'node-alias'; r = '10'; }
-        else if (n.type === 'ISSUE') { cls = 'node-issue'; r = '11'; }
-        else if (n.type === 'COMMIT') { cls = 'node-commit'; r = '10'; }
-        else if (n.type === 'CONTRIBUTOR') { cls = 'node-contributor'; r = '9'; }
-        else if (n.type === 'EVIDENCE') { cls = 'node-evidence'; r = '8'; }
-        circle.setAttribute('r', r);
-        circle.setAttribute('class', cls);
+    const g = document.createElementNS(NS, 'g');
+    g.classList.add('graph-node');
+    g.dataset.nodeId = n.id;
+    g.style.cursor = 'pointer';
 
-        const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-        title.textContent = `${n.type}: ${n.label} (ID: ${n.id})`;
-        circle.appendChild(title);
+    const circle = document.createElementNS(NS, 'circle');
+    circle.setAttribute('cx', p.x);
+    circle.setAttribute('cy', p.y);
 
-        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('x', p.x + 12);
-        label.setAttribute('y', p.y + 4);
-        label.setAttribute('fill', '#94a3b8');
-        label.setAttribute('font-size', '10');
-        label.setAttribute('font-family', 'monospace');
-        label.textContent = n.label.length > 18 ? n.label.substring(0, 16) + '..' : n.label;
+    const type = (n.type || '').toUpperCase();
+    const colors = {
+      FEATURE: '#68765D',
+      ALIAS: '#8B9278',
+      ISSUE: '#54758A',
+      COMMIT: '#78917B',
+      EVENT: '#B58B42',
+      TEMPORAL_EVENT: '#B58B42',
+      CONTRIBUTOR: '#718A83',
+      EVIDENCE: '#B66A4E'
+    };
 
-        g.appendChild(circle);
-        g.appendChild(label);
-        gNodes.appendChild(g);
-      });
-      svg.appendChild(gNodes);
+    circle.setAttribute('r', n.id === root.id ? 16 : 10);
+    circle.setAttribute('fill', colors[type] || '#8B887F');
+    circle.setAttribute('stroke', '#FCFBF7');
+    circle.setAttribute('stroke-width', '2');
+
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = `${n.type}: ${n.label} (${n.id})`;
+    circle.appendChild(title);
+
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('x', p.x + 15);
+    label.setAttribute('y', p.y + 4);
+    label.setAttribute('fill', '#555B52');
+    label.setAttribute('font-size', '10');
+    label.setAttribute('font-family', 'sans-serif');
+    label.textContent = n.label.length > 25
+      ? n.label.substring(0, 23) + '…'
+      : n.label;
+
+    g.appendChild(circle);
+    g.appendChild(label);
+    nodeGroup.appendChild(g);
+
+    g.addEventListener('click', (event) => {
+      event.stopPropagation();
+      inspectNode(n);
+    });
+
+    g.addEventListener('dblclick', (event) => {
+      event.stopPropagation();
+      inspectNode(n);
+      focusGraphNode(n.id, 2.2);
+    });
+  });
+
+  // Zoom and pan state
+  const view = {
+    scale: 1,
+    x: 0,
+    y: 0,
+    viewport,
+    width: w,
+    height: h
+  };
+
+  svg.__graphView = view;
+
+  function updateTransform() {
+    viewport.setAttribute(
+      'transform',
+      `translate(${view.x} ${view.y}) scale(${view.scale})`
+    );
+  }
+
+  // Mouse-wheel zoom towards pointer
+  svg.onwheel = (event) => {
+    event.preventDefault();
+
+    const rect = svg.getBoundingClientRect();
+    const px = (event.clientX - rect.left) * (w / rect.width);
+    const py = (event.clientY - rect.top) * (h / rect.height);
+
+    const oldScale = view.scale;
+    const factor = event.deltaY < 0 ? 1.15 : 0.87;
+
+    view.scale = Math.min(4, Math.max(0.45, oldScale * factor));
+
+    view.x = px - (px - view.x) * (view.scale / oldScale);
+    view.y = py - (py - view.y) * (view.scale / oldScale);
+
+    updateTransform();
+  };
+
+  // Drag to pan
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+
+  svg.onpointerdown = (event) => {
+    if (event.target.closest && event.target.closest('.graph-node')) return;
+
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    svg.style.cursor = 'grabbing';
+    svg.setPointerCapture(event.pointerId);
+  };
+
+  svg.onpointermove = (event) => {
+    if (!dragging) return;
+
+    const rect = svg.getBoundingClientRect();
+    const factorX = w / rect.width;
+    const factorY = h / rect.height;
+
+    view.x += (event.clientX - startX) * factorX;
+    view.y += (event.clientY - startY) * factorY;
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    updateTransform();
+  };
+
+  svg.onpointerup = () => {
+    dragging = false;
+    svg.style.cursor = 'grab';
+  };
+
+  svg.onpointercancel = () => {
+    dragging = false;
+    svg.style.cursor = 'grab';
+  };
+
+  // Restore focus after graph re-render / expansion
+  updateTransform();
+
+  if (selectedGraphNode) {
+    focusGraphNode(selectedGraphNode.id, 1.6);
+  }
+}
+
+
+// Focus a node and highlight its direct connections
+function focusGraphNode(nodeId, zoomLevel = 1.8) {
+  const svg = document.getElementById('graph-svg');
+  const view = svg.__graphView;
+  if (!view) return;
+
+  const selected = activeGraphData.nodes.find(n => n.id === nodeId);
+  if (!selected) return;
+
+  const connected = new Set([nodeId]);
+
+  (activeGraphData.edges || []).forEach(e => {
+    if (e.source === nodeId) connected.add(e.target);
+    if (e.target === nodeId) connected.add(e.source);
+  });
+
+  // Highlight connected nodes and dim unrelated nodes
+  svg.querySelectorAll('.graph-node').forEach(g => {
+    const isConnected = connected.has(g.dataset.nodeId);
+    const circle = g.querySelector('circle');
+    const label = g.querySelector('text');
+
+    g.style.opacity = isConnected ? '1' : '0.12';
+
+    if (g.dataset.nodeId === nodeId) {
+      circle.setAttribute('r', '19');
+      circle.setAttribute('stroke', '#B66A4E');
+      circle.setAttribute('stroke-width', '4');
+    } else if (isConnected) {
+      circle.setAttribute('stroke', '#AAB49D');
+      circle.setAttribute('stroke-width', '3');
     }
 
-    function inspectNode(node) {
-      selectedGraphNode = node;
-      document.getElementById('inspector-node-status').innerText = `${node.type} selected`;
-      document.getElementById('inspector-actions').classList.remove('hidden');
+    label.style.opacity = isConnected ? '1' : '0.12';
+  });
 
-      const el = document.getElementById('node-inspector-content');
-      let propsHtml = '';
-      for (const [k, v] of Object.entries(node.properties || {})) {
-        if (v) propsHtml += `<div class="flex justify-between py-1 border-b border-slate-800"><span class="text-slate-500 font-mono">${k}:</span><span class="text-slate-300 font-mono truncate max-w-[150px]" title="${v}">${v}</span></div>`;
-      }
+  // Highlight only relevant edges
+  svg.querySelectorAll('.graph-edge').forEach(line => {
+    const relevant =
+      line.dataset.source === nodeId ||
+      line.dataset.target === nodeId;
 
-      el.innerHTML = `
-        <div class="space-y-2">
-          <div class="flex justify-between items-center">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-cyan-400 font-mono">${node.type}</span>
-            <span class="text-[10px] text-slate-500 font-mono truncate max-w-[120px]">${node.id}</span>
-          </div>
-          <h4 class="text-sm font-bold text-white">${node.label}</h4>
-          <div class="mt-3 pt-2 text-[11px]">${propsHtml || '<span class="text-slate-500 italic">No custom properties</span>'}</div>
-        </div>
-      `;
+    line.setAttribute('stroke', relevant ? '#68765D' : '#C9C6BA');
+    line.setAttribute('stroke-width', relevant ? '2.5' : '0.8');
+    line.setAttribute('stroke-opacity', relevant ? '1' : '0.12');
+  });
+
+  // Centre and zoom selected node
+  const nodeIndex = activeGraphData.nodes.findIndex(n => n.id === nodeId);
+  const node = activeGraphData.nodes[nodeIndex];
+
+  const allNodeGroups = svg.querySelectorAll('.graph-node');
+  const selectedGroup = [...allNodeGroups].find(
+    g => g.dataset.nodeId === nodeId
+  );
+
+  if (!selectedGroup) return;
+
+  const circle = selectedGroup.querySelector('circle');
+  const x = Number(circle.getAttribute('cx'));
+  const y = Number(circle.getAttribute('cy'));
+
+  view.scale = zoomLevel;
+  view.x = view.width / 2 - x * zoomLevel;
+  view.y = view.height / 2 - y * zoomLevel;
+
+  view.viewport.setAttribute(
+    'transform',
+    `translate(${view.x} ${view.y}) scale(${view.scale})`
+  );
+}
+
+
+    
+function inspectNode(node) {
+  selectedGraphNode = node;
+
+  document.getElementById('inspector-node-status').innerText =
+    `${node.type} selected`;
+
+  document.getElementById('inspector-actions').classList.remove('hidden');
+
+  // Focus and highlight the selected node
+  focusGraphNode(node.id, 1.8);
+
+  const el = document.getElementById('node-inspector-content');
+
+  let propsHtml = '';
+
+  for (const [k, v] of Object.entries(node.properties || {})) {
+    if (v !== null && v !== undefined && v !== '') {
+      propsHtml += `
+        <div class="flex justify-between py-1 border-b border-slate-800">
+          <span class="text-slate-500 font-mono">${k}:</span>
+          <span class="text-slate-300 font-mono truncate max-w-[150px]"
+            title="${v}">${v}</span>
+        </div>`;
     }
+  }
+
+  el.innerHTML = `
+    <div class="space-y-2">
+      <div class="flex justify-between items-center">
+        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase
+          bg-slate-800 text-cyan-400 font-mono">${node.type}</span>
+        <span class="text-[10px] text-slate-500 font-mono truncate max-w-[120px]">
+          ${node.id}
+        </span>
+      </div>
+
+      <h4 class="text-sm font-bold text-white">${node.label}</h4>
+
+      <div class="mt-3 pt-2 text-[11px]">
+        ${propsHtml || '<span class="text-slate-500 italic">No custom properties</span>'}
+      </div>
+    </div>
+  `;
+}
+
 
     async function expandSelectedNode() {
       if (!selectedGraphNode) return;
